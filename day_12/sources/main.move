@@ -65,7 +65,7 @@ module challenge::day_12 {
          // Use a while loop to iterate
          // Use option::some(index) if found
          // Use option::none() if not found
-    };
+    }
         return option::none();
 }
 
