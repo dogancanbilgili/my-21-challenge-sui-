@@ -100,9 +100,34 @@ module challenge::day_14 {
     // - Create board, add multiple tasks with different rewards
     // - Verify total_reward is correct
     // 
-    // #[test]
-    // fun test_create_board_and_add_task() {
-    //     // Your code here
-    // }
+    #[test]
+    fun test_create_board_and_add_task() {
+         let mut board = new_board(@0x1);
+         let task = new_task(string::utf8(b"Test Task"), 100);
+         add_task(&mut board, task);
+         assert_eq!(vector::length(&board.tasks), 1);
+    }
+
+    #[test]
+    fun test_complete_task() {
+        let mut board = new_board(@0x1);
+        let task1 = new_task(string::utf8(b"Task 1"), 100);
+        let task2 = new_task(string::utf8(b"Task 2"), 200);
+        add_task(&mut board, task1);
+        add_task(&mut board, task2);
+        let mut task_ref = vector::borrow_mut(&mut board.tasks, 0);
+        complete_task(&mut task_ref);
+        assert_eq!(completed_count(&board), 1);
+    }
+
+    #[test]
+    fun test_total_reward() {
+        let mut board = new_board(@0x1);
+        let task1 = new_task(string::utf8(b"Task 1"), 100);
+        let task2 = new_task(string::utf8(b"Task 2"), 200);
+        add_task(&mut board, task1);
+        add_task(&mut board, task2);
+        assert_eq!(total_reward(&board), 300);
+    }
 }
 
