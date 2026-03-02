@@ -11,7 +11,7 @@
 
 module challenge::day_19 {
    
-
+    use sui::test_scenario;
     const MAX_PLOTS: u64 = 20;
     const E_PLOT_NOT_FOUND: u64 = 1;
     const E_PLOT_LIMIT_EXCEEDED: u64 = 2;
@@ -110,20 +110,33 @@ module challenge::day_19 {
     // TODO: Write a function 'total_planted' that:
     // - Takes farm: &Farm (read-only reference)
     // - Returns u64 (the planted count)
-    // public fun total_planted(farm: &Farm): u64 {
-    //     // Your code here
-    // }
+    public fun total_planted(farm: &Farm): u64 {
+        farm.counters.planted
+    }
 
     // TODO: Write a function 'total_harvested' that:
     // - Takes farm: &Farm
     // - Returns u64 (the harvested count)
-    // public fun total_harvested(farm: &Farm): u64 {
-    //     // Your code here
-    // }
+    public fun total_harvested(farm: &Farm): u64 {
+        farm.counters.harvested
+    }
 
     // TODO: (Optional) Write a test that:
     // - Creates a farm
     // - Plants once
     // - Checks that total_planted returns 1
+    /*#[test]
+fun test_total_planted() {
+    let mut scenario = test_scenario::begin(@0x1);
+    let ctx = test_scenario::ctx(&mut scenario);
+
+    let mut farm = new_farm(ctx);
+    plant_on_farm(&mut farm, 1);
+
+    let planted = total_planted(&farm);
+    assert!(planted == 1, 100);
+
+    test_scenario::end(scenario);
+}*/
 }
 
